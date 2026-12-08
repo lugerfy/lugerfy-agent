@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务调度台 · 工作记</title>
+  <link rel="stylesheet" href="/static/desk.css">
+  <script defer src="/static/desk.js"></script>
+  <script defer src="/static/desk_orbit.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">工作记</a><span class="divider"></span><strong>任务调度台</strong>
+    <div class="top-actions"><button type="button" data-action="orbit-inbox">收件箱</button><button type="button" data-action="orbit-journal">工作日志</button><a href="/#knowledge">知识与记忆</a><button type="button" id="connect">连接工作工具</button></div>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="工作区列表">
+      <button type="button" id="create" class="primary full">新建工作区</button>
+      <div class="switch" aria-label="筛选工作区"><button type="button" id="active-tab" aria-pressed="true">进行中</button><button type="button" id="archive-tab" aria-pressed="false">归档</button></div>
+      <label class="sr-only" for="search">搜索工作区</label><input type="search" id="search" placeholder="搜索工作区">
+      <nav id="spaces"></nav>
+    </aside>
+    <section id="workspace" class="workspace" aria-label="工作区内容"></section>
+  </main>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

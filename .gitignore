@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.personal-venv/
+
+# 本机数据、任务、导出与日志
+data/
+workspaces/
+workbench-restores/
+backups/
+logs/
+outputs/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.zip
+
+# 本机模型和下载缓存
+.personal-model/
+.cache/
+*.gguf
+*.safetensors
+
+# 凭据、本机配置和任务桥接文件
+.env
+.env.*
+sync-access.json
+workbuddy-oauth.json
+.workbench-execution
+.codex/
+.workbuddy/
+*.pem
+*.pfx
+*.key
+
+# 编辑器和系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

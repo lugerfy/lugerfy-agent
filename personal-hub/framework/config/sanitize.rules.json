@@ -1,0 +1,31 @@
+{
+  "description": "通用脱敏硬门禁规则（可安全公开共享；个人/公司特定业务词请放 vault/config/private-sanitize.rules.json）",
+  "regex_rules": [
+    {
+      "id": "INTERNAL_IPV4",
+      "description": "内网 IPv4 地址（10.x / 172.16-31.x / 192.168.x）",
+      "pattern": "\\b(?:10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|172\\.(?:1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}|192\\.168\\.\\d{1,3}\\.\\d{1,3})\\b"
+    },
+    {
+      "id": "SECRET_TOKEN_ASSIGNMENT",
+      "description": "疑似硬编码密钥或 Token 赋值",
+      "pattern": "(?i)(?:api[_-]?key|app[_-]?secret|access[_-]?token|password|passwd|secret[_-]?key)\\s*[:=]\\s*['\\\"]?[A-Za-z0-9_\\-\\.]{12,}['\\\"]?"
+    },
+    {
+      "id": "FEISHU_CLI_APP_ID",
+      "description": "真实飞书 App ID（排除示例占位符 xxx）",
+      "pattern": "\\bcli_(?!x{4,})[a-zA-Z0-9]{12,}\\b"
+    },
+    {
+      "id": "PRIVATE_KEY_BLOCK",
+      "description": "私钥 PEM 块",
+      "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----"
+    },
+    {
+      "id": "WINDOWS_USER_PROFILE_PATH",
+      "description": "本机真实用户绝对路径（防止暴露用户名/工号）",
+      "pattern": "(?i)(?:[A-Z]:\\\\Users\\\\|[A-Z]:/Users/)[^\\\\/\\s\"']+"
+    }
+  ],
+  "forbidden_keywords": []
+}

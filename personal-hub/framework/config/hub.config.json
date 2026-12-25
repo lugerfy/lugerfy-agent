@@ -1,0 +1,19 @@
+{
+  "mode": "passive-intake",
+  "vault_path": "../vault",
+  "sink": "local-mirror",
+  "local_mirror_dir": "../vault/.local-feishu-mirror",
+  "enabled_clis": ["antigravity", "codex", "workbuddy"],
+  "sync_stages": ["milestone", "active"],
+  "max_redlines_lines": 80,
+  "draft_stale_days": 14,
+  "promotion_threshold": {
+    "min_recurrence": 2,
+    "min_projects": 2
+  },
+  "future_hooks": {
+    "orchestrator_enabled": false,
+    "auto_git_commit": false,
+    "bitable_ledger_enabled": false
+  }
+}
